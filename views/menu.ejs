@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= restaurantName %> — Full Menu</title>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <h1>Full Menu</h1>
+
+  <h2>Mains</h2>
+  <% mains.forEach(item => { %>
+    <section>
+      <h3>
+        <%= item.name %>
+        <% if (item.rating === 5) { %> ⭐ <% } %>
+        — $<%= item.price.toFixed(2) %>
+      </h3>
+      <p>Rating: <%= item.rating %>/5</p>
+      <p><%= item.details %></p>
+    </section>
+  <% }) %>
+
+  <h2>Desserts</h2>
+  <% desserts.forEach(item => { %>
+    <section>
+      <h3>
+        <%= item.name %>
+        <% if (item.rating === 5) { %> ⭐ <% } %>
+        — $<%= item.price.toFixed(2) %>
+      </h3>
+      <p>Rating: <%= item.rating %>/5</p>
+      <p><%= item.details %></p>
+    </section>
+  <% }) %>
+
+  <h2>Sides</h2>
+  <% sides.forEach(item => { %>
+    <section>
+      <h3>
+        <%= item.name %>
+        <% if (item.rating === 5) { %> ⭐ <% } %>
+        — $<%= item.price.toFixed(2) %>
+      </h3>
+      <p>Rating: <%= item.rating %>/5</p>
+      <p><%= item.details %></p>
+    </section>
+  <% }) %>
+</body>
+</html>
